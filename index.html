@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Decodex - Placement Trainer</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- THEME TOGGLE (Fixed Top Right) -->
+    <button id="theme-toggle-btn" onclick="toggleTheme()" title="Switch Theme">
+        🌙
+    </button>
+
+    <div class="app-container">
+        
+        <!-- SCREEN 0: CANDIDATE NAME ENTRY -->
+        <div id="screen-name" class="screen active">
+            <div class="home-header">
+                <h1 class="logo-main">DECODEX</h1>
+                <p class="logo-sub">Placement Ready Coding Trainer</p>
+            </div>
+            <div class="name-form-container">
+                <h2>Welcome, Candidate!</h2>
+                <p>Enter your name to begin your placement preparation.</p>
+                <input type="text" id="candidate-name-input" placeholder="Enter your name..." maxlength="20">
+                <button class="start-btn" onclick="saveNameAndStart()">START PREPARATION</button>
+            </div>
+        </div>
+
+        <!-- SCREEN 1: HOME -->
+        <div id="screen-home" class="screen">
+            <div class="home-header">
+                <h1 class="logo-main">DECODEX</h1>
+                <p class="logo-sub">Candidate: <span id="display-name">User</span></p>
+            </div>
+            <div style="text-align: center;">
+                <button class="start-btn" onclick="navigateTo('screen-lang')">SELECT LANGUAGE</button>
+                
+                <!-- NEW: Button to clear user and start fresh -->
+                <button class="refresh-main-btn" onclick="newCandidateSession()">Start as New Candidate</button>
+                
+                <p style="margin-top: 20px; color:var(--text-dim); font-size:0.9rem;">
+                    <span id="home-saved-progress"></span>
+                </p>
+            </div>
+        </div>
+
+        <!-- SCREEN 2: LANGUAGE SELECTION -->
+        <div id="screen-lang" class="screen">
+            <h2 style="text-align:center; margin-bottom:10px;">Select Language</h2>
+            <p style="text-align:center; color:var(--text-dim); margin-bottom:30px;">Choose your preferred stack</p>
+            
+            <div class="card-grid">
+                <div class="card" onclick="selectLang('c')">
+                    <span class="card-icon">⚙️</span>
+                    <div class="card-title">C Language</div>
+                    <div class="card-desc">Pointers, Memory, Low-level Logic</div>
+                    <div class="progress-mini" id="prog-c"></div>
+                </div>
+                <div class="card" onclick="selectLang('cpp')">
+                    <span class="card-icon">⚡</span>
+                    <div class="card-title">C++</div>
+                    <div class="card-desc">STL, OOP, DSA Standard</div>
+                    <div class="progress-mini" id="prog-cpp"></div>
+                </div>
+                <div class="card" onclick="selectLang('java')">
+                    <span class="card-icon">☕</span>
+                    <div class="card-title">Java</div>
+                    <div class="card-desc">OOP, Enterprise, Collections</div>
+                    <div class="progress-mini" id="prog-java"></div>
+                </div>
+                <div class="card" onclick="selectLang('python')">
+                    <span class="card-icon">🐍</span>
+                    <div class="card-title">Python</div>
+                    <div class="card-desc">Scripting, Data Science</div>
+                    <div class="progress-mini" id="prog-python"></div>
+                </div>
+            </div>
+            <div style="text-align:center; margin-top:30px;">
+                <button onclick="navigateTo('screen-home')" style="background:transparent; border:none; color:var(--text-dim); cursor:pointer;">← Back to Home</button>
+            </div>
+        </div>
+
+        <!-- SCREEN 3: DIFFICULTY SELECTION -->
+        <div id="screen-diff" class="screen">
+            <h2 style="text-align:center;">Select Difficulty</h2>
+            <p style="text-align:center; color:var(--text-dim); margin-bottom:30px;">Current Language: <b id="current-lang-display" style="color:var(--primary)">Python</b></p>
+
+            <div class="card-grid">
+                <!-- Easy -->
+                <div class="card" onclick="startQuiz('easy')" style="border-bottom: 4px solid var(--success-color);">
+                    <div class="card-title">Easy Level</div>
+                    <div class="diff-tag tag-easy">35 Questions</div>
+                    <div class="card-desc" style="margin-top:10px; text-align:left;">
+                        • Variables & Data Types<br>
+                        • Loops & Patterns<br>
+                        • Basic Operators
+                    </div>
+                    <div class="progress-mini" id="prog-easy"></div>
+                    <!-- REFRESH BUTTON -->
+                    <button class="refresh-btn" onclick="event.stopPropagation(); resetSpecificLevel('easy');">↻ Reset Level</button>
+                </div>
+
+                <!-- Medium -->
+                <div class="card" onclick="startQuiz('medium')" style="border-bottom: 4px solid var(--warning-color);">
+                    <div class="card-title">Medium Level</div>
+                    <div class="diff-tag tag-medium">35 Questions</div>
+                    <div class="card-desc" style="margin-top:10px; text-align:left;">
+                        • Arrays & Functions<br>
+                        • Pointers & Recursion<br>
+                        • OOP Basics
+                    </div>
+                    <div class="progress-mini" id="prog-medium"></div>
+                    <!-- REFRESH BUTTON -->
+                    <button class="refresh-btn" onclick="event.stopPropagation(); resetSpecificLevel('medium');">↻ Reset Level</button>
+                </div>
+
+                <!-- Hard -->
+                <div class="card" onclick="startQuiz('hard')" style="border-bottom: 4px solid var(--danger-color);">
+                    <div class="card-title">Difficult Level</div>
+                    <div class="diff-tag tag-hard">30 Questions</div>
+                    <div class="card-desc" style="margin-top:10px; text-align:left;">
+                        • DSA & Complexity<br>
+                        • Dynamic Programming<br>
+                        • Memory & Threading
+                    </div>
+                    <div class="progress-mini" id="prog-hard"></div>
+                    <!-- REFRESH BUTTON -->
+                    <button class="refresh-btn" onclick="event.stopPropagation(); resetSpecificLevel('hard');">↻ Reset Level</button>
+                </div>
+            </div>
+
+            <div style="text-align:center; margin-top:30px;">
+                <button onclick="navigateTo('screen-lang')" style="background:transparent; border:none; color:var(--text-dim); cursor:pointer;">← Back to Languages</button>
+            </div>
+        </div>
+
+        <!-- SCREEN 4: QUIZ INTERFACE -->
+        <div id="screen-quiz" class="screen">
+            <div class="quiz-header">
+                <div>
+                    <div class="stats-bar">
+                        <span>Candidate: <b id="quiz-user-name">User</b></span>
+                    </div>
+                    <div class="stats-bar" style="margin-top:5px;">
+                        <span>Score: <b id="score">0</b></span>
+                        <span>Streak: <b id="streak">0</b></span>
+                        <span id="diff-badge" class="difficulty-badge diff-easy">Easy</span>
+                    </div>
+                </div>
+                <div class="quiz-timer" id="timer-display">15s</div>
+            </div>
+
+            <div class="code-window">
+                <div class="window-title">
+                    <span id="quiz-lang-label">main.py</span>
+                    <span>Placement Prep</span>
+                </div>
+                <div class="window-code" id="code-snippet">Loading...</div>
+            </div>
+
+            <div class="options-grid" id="options-area"> </div>
+
+            <div class="feedback-box" id="feedback-box">
+                <strong id="feedback-title">Correct!</strong>
+                <p id="feedback-desc" style="margin:5px 0 0 0; font-size:0.9rem;"></p>
+            </div>
+
+            <button class="btn-next" id="btn-next" onclick="nextQuestion()">Next Question</button>
+            <button onclick="exitQuiz()" style="background:transparent; border:none; color:var(--text-dim); cursor:pointer; margin-top:10px; display:block; margin-left:auto;">Save & Exit</button>
+        </div>
+
+    </div>
+
+    <!-- Scripts -->
+    <script src="questions.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
